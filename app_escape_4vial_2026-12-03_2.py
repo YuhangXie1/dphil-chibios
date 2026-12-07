@@ -1255,7 +1255,7 @@ def CustomProgram(M):
         EXPECTED_REACTOR  = 'M0'    # refuses to run on any other reactor
         STRAIN_LABEL      = 'CS double plasmid (pNO286-3 + pSR58.6)'
         ARM_LABEL         = 'INDUCED  (green hold)'
-        GREEN_LEVEL       = 0.125           # LEDD 523nm during the hold (0.0 = none)
+        GREEN_LEVEL       = 0.02           # LEDD 523nm during the hold (0.0 = none)
         RED_LEVEL         = 0.10           # LEDF 623nm during settling, and during the
                                           #   hold for an uninduced arm
         FP_EVERY_MIN      = 5             # measure fluorescence every N minutes
@@ -1304,10 +1304,7 @@ def CustomProgram(M):
             # Hold: the condition under test, constant until the run ends.
             phase  = 'hold'
             green  = GREEN_LEVEL
-            if (GREEN_LEVEL > 0.0):
-                red = 0.0          # induced arm: green only, no opposing red
-            else:
-                red = RED_LEVEL    # uninduced arm: held repressed under red
+            red = RED_LEVEL          # induced arm: green on with red background
             t_hold = t_min - int(sysData[M]['Custom']['param3'])
 
         # Apply the lights. SetCustomLight also records the commanded levels, so they are
@@ -1412,10 +1409,7 @@ def CustomProgram(M):
             # Hold: the condition under test, constant until the run ends.
             phase  = 'hold'
             green  = GREEN_LEVEL
-            if (GREEN_LEVEL > 0.0):
-                red = 0.0          # induced arm: green only, no opposing red
-            else:
-                red = RED_LEVEL    # uninduced arm: held repressed under red
+            red = RED_LEVEL    # uninduced arm: held repressed under red
             t_hold = t_min - int(sysData[M]['Custom']['param3'])
 
         # Apply the lights. SetCustomLight also records the commanded levels, so they are
@@ -1471,7 +1465,7 @@ def CustomProgram(M):
         EXPECTED_REACTOR  = 'M2'    # refuses to run on any other reactor
         STRAIN_LABEL      = 'KS single plasmid (CcaSolitaiRe-Kan)'
         ARM_LABEL         = 'INDUCED  (green hold)'
-        GREEN_LEVEL       = 0.125           # LEDD 523nm during the hold (0.0 = none)
+        GREEN_LEVEL       = 0.02           # LEDD 523nm during the hold (0.0 = none)
         RED_LEVEL         = 0.10           # LEDF 623nm during settling, and during the
                                           #   hold for an uninduced arm
         FP_EVERY_MIN      = 5             # measure fluorescence every N minutes
@@ -1520,10 +1514,7 @@ def CustomProgram(M):
             # Hold: the condition under test, constant until the run ends.
             phase  = 'hold'
             green  = GREEN_LEVEL
-            if (GREEN_LEVEL > 0.0):
-                red = 0.0          # induced arm: green only, no opposing red
-            else:
-                red = RED_LEVEL    # uninduced arm: held repressed under red
+            red = RED_LEVEL
             t_hold = t_min - int(sysData[M]['Custom']['param3'])
 
         # Apply the lights. SetCustomLight also records the commanded levels, so they are
@@ -1628,10 +1619,7 @@ def CustomProgram(M):
             # Hold: the condition under test, constant until the run ends.
             phase  = 'hold'
             green  = GREEN_LEVEL
-            if (GREEN_LEVEL > 0.0):
-                red = 0.0          # induced arm: green only, no opposing red
-            else:
-                red = RED_LEVEL    # uninduced arm: held repressed under red
+            red = RED_LEVEL    # uninduced arm: held repressed under red
             t_hold = t_min - int(sysData[M]['Custom']['param3'])
 
         # Apply the lights. SetCustomLight also records the commanded levels, so they are
