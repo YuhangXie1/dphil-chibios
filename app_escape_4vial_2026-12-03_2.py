@@ -1750,6 +1750,8 @@ def LightActuation(M,toggle):
     M=str(M)
     toggle=int(toggle)
     LEDChoice=sysData[M]['Light']['Excite']
+    if (sysData[M]['Custom']['ON']==1):
+        return 0
     if (toggle==1 and sysData[M]['Light']['ON']==1):
         SetOutputOn(M,LEDChoice,1)
     else:
